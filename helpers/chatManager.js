@@ -14,7 +14,7 @@ module.exports.sendMessage = function ( sessionId, message, cloudKey )
         }
         else
         {
-            var visitorText = cloudKey ? message + ' [image attached]' : message;
+            var visitorText = cloudKey ? message + ' [image attached: cloud_key=' + cloudKey + ']' : message;
             return sessionLogController.addLog( sessionId, visitorText, false ).then( function ()
             {
                 return aiManager.chat( sessionId, session.officeId, message, cloudKey ).then( function ( ai )
