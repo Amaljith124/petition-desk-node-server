@@ -1,0 +1,44 @@
+# Render Blueprint for the Petition Desk Node API (free web service, deploys from main).
+# Secrets are marked sync: false: they are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: petition-desk-node-server
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      # Supabase: use the SESSION POOLER details (IPv4; Render cannot reach the IPv6-only direct host)
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 5432
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: postgres
+      - key: ACCESS_TOKEN_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      # same value as AGENT_SECRET_KEY on the FastAPI service
+      - key: AGENT_SECRET_KEY
+        sync: false
+      # public URL of the FastAPI service, e.g. https://petition-desk-fastapi-server.onrender.com
+      - key: AI_SERVER_URL
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
