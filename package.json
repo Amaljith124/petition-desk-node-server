@@ -1,0 +1,28 @@
+{
+  "name": "petition-desk-api",
+  "version": "1.0.0",
+  "description": "Petition Desk Node API server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "updatedb": "node runScripts.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@aws-sdk/s3-request-presigner": "^3.1183.0",
+    "axios": "^1.21.1",
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "log4js": "^6.9.1",
+    "moment": "^2.31.0",
+    "moment-timezone": "^0.6.6",
+    "njwt": "^2.0.1",
+    "pg": "^8.23.1",
+    "pg-boss": "^9.0.3",
+    "pg-format": "^1.0.4",
+    "uuid": "^14.0.3"
+  }
+}

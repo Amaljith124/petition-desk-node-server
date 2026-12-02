@@ -1,0 +1,13 @@
+'use strict';
+var express = require( 'express' );
+var router = express.Router();
+router.use( '/', require( './loginRouter' ) );
+router.use( '/office', require( './officeRouter' ) );
+router.use( '/department', require( './departmentRouter' ) );
+router.use( '/role', require( './roleRouter' ) );
+router.use( '/employee', require( './employeeRouter' ) );
+router.use( '/status', require( './statusRouter' ) );
+router.use( '/admin-user', require( './adminUserRouter' ) );
+router.use( '/petition', require( './petitionRouter' ) );
+router.use( '/session', require( './sessionRouter' ) );
+module.exports = router;
