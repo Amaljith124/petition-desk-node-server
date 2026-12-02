@@ -10,4 +10,5 @@ router.use( '/status', require( './statusRouter' ) );
 router.use( '/admin-user', require( './adminUserRouter' ) );
 router.use( '/petition', require( './petitionRouter' ) );
 router.use( '/session', require( './sessionRouter' ) );
+router.use( '/job', require( './jobRouter' ) );
 module.exports = router;
