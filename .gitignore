@@ -3,3 +3,7 @@ log/
 .env
 uploads/
 .DS_Store
+
+# local Claude Code notes: never commit
+CLAUDE.md
+.claude/
