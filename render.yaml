@@ -54,7 +54,8 @@ services:
     name: petition-desk-fastapi-server
     runtime: docker
     repo: https://github.com/Amaljith124/petition-desk-fastapi-server
-    region: singapore
+    # Frankfurt, not Singapore: the Gemini API rejected the Singapore egress IPs (400 'User location is not supported').
+    region: frankfurt
     plan: free
     branch: main
     autoDeployTrigger: commit

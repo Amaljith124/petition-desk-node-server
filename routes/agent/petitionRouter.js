@@ -187,14 +187,46 @@ router.post( '/create', function ( req, res )
     }
 } );
 
-// body: { petitionId, email }  ->  status for the chatbot to read out
+// body: { petitionId?, email }  ->  status for the chatbot to read out. Without petitionId: a short list of every
+// petition of that email (number, subject, status, date).
 router.post( '/get-status', function ( req, res )
 {
     var petitionId = toId( req.body.petitionId );
     var email = req.body.email;
-    if ( !petitionId || !email )
+    if ( !email )
     {
         response.ResponseForFailure( req, res, 'Fields Missing' );
+    }
+    else if ( !petitionId )
+    {
+        petitionController.getPetitionsByEmail( email.trim() )
+            .then( function ( petitions )
+            {
+                if ( !petitions.length )
+                {
+                    response.ResponseForFailure( req, res, 'No petition found for this email' );
+                }
+                else
+                {
+                    response.ResponseForSuccessWithData( req, res,
+                    {
+                        petitions: petitions.map( function ( p )
+                        {
+                            return {
+                                petitionId: p.petitionId,
+                                subject: p.subject,
+                                status: p.statusName,
+                                date: p.createdDate
+                            };
+                        } )
+                    } );
+                }
+            } )
+            .catch( function ( error )
+            {
+                console.error( '[agent.petitionRouter./get-status] list by email failed', error.message );
+                response.ResponseForServerError( req, res, error );
+            } );
     }
     else
     {

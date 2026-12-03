@@ -6,6 +6,7 @@ var petitionManager = require( '../../helpers/petitionManager' );
 var petitionController = require( '../../controllers/petition' );
 var petitionHistoryController = require( '../../controllers/petitionHistory' );
 var toId = require( '../../utils/generalUtil' ).toId;
+var isValidEmail = require( '../../utils/generalUtil' ).isValidEmail;
 
 // body: { officeId, cloudKey, contentType, email }  ->  { petitionId }
 router.post( '/submit', function ( req, res )
@@ -90,6 +91,38 @@ router.post( '/track', function ( req, res )
                     petitionId: petitionId,
                     error: error.message
                 } );
+                response.ResponseForServerError( req, res, error );
+            } );
+    }
+} );
+
+// body: { email } -> every petition submitted with that email, newest first. Only number, subject, status and date are
+// returned; the full history needs /track (number + email).
+router.post( '/track-by-email', function ( req, res )
+{
+    var email = req.body.email;
+    if ( !isValidEmail( email ) )
+    {
+        response.ResponseForFailure( req, res, 'Fields Missing' );
+    }
+    else
+    {
+        petitionController.getPetitionsByEmail( email.trim() )
+            .then( function ( petitions )
+            {
+                response.ResponseForSuccessWithData( req, res, petitions.map( function ( p )
+                {
+                    return {
+                        petitionId: p.petitionId,
+                        subject: p.subject,
+                        statusName: p.statusName,
+                        createdDate: p.createdDate
+                    };
+                } ) );
+            } )
+            .catch( function ( error )
+            {
+                console.error( '[petitionRouter./track-by-email] lookup failed', error.message );
                 response.ResponseForServerError( req, res, error );
             } );
     }

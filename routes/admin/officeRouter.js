@@ -67,6 +67,29 @@ router.post( '/update', function ( req, res )
     }
 } );
 
+// body: { officeId } — the office's current knowledge document and its embedding status
+router.post( '/get-document', function ( req, res )
+{
+    var officeId = toId( req.body.officeId );
+    if ( !officeId )
+    {
+        response.ResponseForFailure( req, res, 'Fields Missing' );
+    }
+    else
+    {
+        officeController.getOfficeDocument( officeId )
+            .then( function ( doc )
+            {
+                response.ResponseForSuccessWithData( req, res, doc ? doc : { documentText: '', documentStatus: 'NONE' } );
+            } )
+            .catch( function ( error )
+            {
+                console.error( '[admin.officeRouter./get-document] failed', { officeId: officeId, error: error.message } );
+                response.ResponseForServerError( req, res, error );
+            } );
+    }
+} );
+
 // body: { officeId, documentText } — admin can also upload an office document
 router.post( '/upload-document', function ( req, res )
 {
